@@ -76,11 +76,28 @@ Kevin Durant went the other way: 15th by points per game, 4th by points per poss
 
 **3. Heavy minutes do not guarantee impact.** Of each season's 50 players with the biggest share of their team's minutes, between 14 and 20 had teams that did worse with them on the court than off it. The most negative: RJ Barrett in 2022-23 (12.4% of the Knicks' minutes, -15.2 wins added).
 
-**4. Leaning on two players goes with winning, but talent explains it.** When a team's top two players take 5 more percentage points of its minutes, it wins about 11.8 more games per 82 (plus or minus 3.0). With team talent held constant (the roster's total VORP), that drops to 0.7 (plus or minus 1.1): no clear effect. Good teams play their stars more; concentrating minutes is not, on its own, what wins.
+**4. Leaning on two players goes with winning, but talent explains it.** When a team's top two players take 5 more percentage points of its minutes, it wins about 11.8 more games per 82 (plus or minus 3.0). With team talent held constant (the roster's total VORP), that drops to 0.7 (plus or minus 1.1): no clear effect. Good teams play their stars more; concentrating minutes is not, on its own, what wins. Caveat: VORP grows with minutes, so holding it constant may absorb part of the effect being tested; a per-minute talent measure would be a cleaner control.
 
 ![Minutes in the top two players, and winning](outputs/figures/4_concentration_vs_wins.png)
 
 These are patterns, not proof of cause: a player's on/off depends on who he shares the court with and who he faces.
+
+## Findings: when a heavy-minute player sits
+
+*29 November 2026. Each season's 50 biggest minute-takers, 2020-21 to 2025-26: games they played against games they missed while on the roster. Comparisons, not proof of cause: missed games are not random.*
+
+| All heavy-minute players (weighted by games missed) | Games he played | Games he missed | Change |
+|---|---|---|---|
+| Team margin per game | +1.8 | -0.6 | -2.3 |
+| Teammates' points per 36 minutes | 16.1 | 16.8 | +0.6 |
+
+**1. Heavy-minute players do take scoring from teammates, and the team is still better with them.** Among the 70 who missed 10+ games, teammates scored more per minute without them in 89% of cases, but 46 of the 70 teams had a worse margin.
+
+**2. The exceptions are the thesis candidates.** Teams with a clearly better margin without their heavy-minute player: Anfernee Simons 2024-25 (+9.8 points a game), Paolo Banchero 2025-26 (+9.4), Anthony Edwards 2021-22 (+9.1). With 10 to 12 missed games each, these are leads, not verdicts. The other end: Luka Dončić 2023-24 (-14.2), Brandon Ingram 2020-21 (-10.7), Kevin Durant 2024-25 (-10.1).
+
+**3. A bigger minute share does not mean more scoring freed up.** Share of team minutes explains none of the spread in how much more teammates score when he sits.
+
+![When a heavy-minute player sits](outputs/figures/5_sits_quadrants.png)
 
 ## Caveats
 
@@ -101,6 +118,7 @@ Every rule, with its reason, is in [docs/DECISIONS.md](docs/DECISIONS.md).
 | [2_model_1](notebooks/2_model_1.ipynb) | Points per game against points per possible game, every season |
 | [3_all_stats](notebooks/3_all_stats.ipynb) | Points, assists, rebounds, steals, blocks and stocks: top 10 per game against top 10 per possible game, every season |
 | [4_model_2](notebooks/4_model_2.ipynb) | Wins added per game and per possible game, VORP as a check, and who takes the most minutes |
+| [5_teammates](notebooks/5_teammates.ipynb) | When a heavy-minute player sits: team margin, teammates' scoring, and who takes his minutes |
 
 ## Data and reproducing
 
