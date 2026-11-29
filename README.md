@@ -2,7 +2,7 @@
 
 How much is a great scorer worth if he often doesn't play?
 
-Points per game only counts the games a player plays. This project also counts the games he **could** have played: every game his team played while he was on the roster, from his NBA debut on. Missed games count whatever the reason: injury, rest or suspension.
+Points per game only counts the games a player plays. This project also counts the games he **could** have played: every game his team played while he was on the roster, from the draft on (a rookie injured before his first game still counts). Missed games count whatever the reason: injury, rest or suspension.
 
 ## The measure
 
@@ -19,7 +19,7 @@ A player who plays every game has the same PPG and PPPG. The more he misses, the
 
 ## Findings: Model 1 (points only)
 
-*24 November 2026. Regular seasons 2020-21 to 2025-26, whole league, no minimum games.*
+*24 November 2026, updated 29 November 2026 (possible games now count from the draft, not the debut; no headline changed). Regular seasons 2020-21 to 2025-26, whole league, no minimum games.*
 
 **1. Joel Embiid won three straight scoring titles, but none of the three points-per-possible-game titles.**
 
@@ -29,7 +29,7 @@ A player who plays every game has the same PPG and PPPG. The more he misses, the
 | 2022-23 | Joel Embiid | 33.1 | Jayson Tatum | 27.1 | 2nd |
 | 2023-24 | Joel Embiid | 34.7 | Luka Dončić | 28.9 | 48th |
 
-In 2023-24 he played 39 of the 76ers' 82 games. Over those 82 games he gave them 16.5 points a game, 48th in the league. In 2024-25 he played 19 games: 23.8 points per game, but 5.5 per possible game (258th).
+In 2023-24 he played 39 of the 76ers' 82 games. Over those 82 games he gave them 16.5 points a game, 48th in the league. In 2024-25 he played 19 games: 23.8 points per game, but 5.5 per possible game (253rd).
 
 ![Joel Embiid: points per game against points per possible game](outputs/figures/2_embiid.png)
 
@@ -60,7 +60,7 @@ Kevin Durant went the other way: 15th by points per game, 4th by points per poss
 - **Every missed game counts,** including rest days, suspensions and COVID-19 protocol absences (2020-21 and 2021-22).
 - **Two-way players** are included but marked: their contracts limit how many NBA games they can play.
 - **Traded players** can have more than 82 possible games, when their new team had played fewer games than their old one at the time of the trade.
-- **17 of 3,950 player-seasons** have a join or leave date NBA.com doesn't record. They are marked, and their possible games stop at their last game.
+- **18 of 3,989 player-seasons** (2020-21 to 29 November 2026) have a join or leave date NBA.com doesn't record. They are marked, and their possible games stop at their last game.
 
 Every rule, with its reason, is in [docs/DECISIONS.md](docs/DECISIONS.md).
 
