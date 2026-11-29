@@ -54,6 +54,34 @@ Kevin Durant went the other way: 15th by points per game, 4th by points per poss
 
 **5. Points per minute adds little.** Points per possible minute puts players in exactly the same order as points per possible game. Points per minute played is topped by players with a handful of minutes.
 
+## Findings: Model 2 (from availability to wins)
+
+*29 November 2026. Regular seasons 2020-21 to 2025-26, whole league, no minimum minutes (players under 500 minutes are marked as small samples).*
+
+**How wins added is measured.** For each player: how much better his team did per 48 minutes with him on the court than off it, times the minutes he played. That gives points added. Across these six seasons, about 37 points of season margin make one extra win, so points added become wins added. VORP (value over replacement player, from Basketball-Reference) is used as a check.
+
+![Points margin and wins](outputs/figures/4_points_to_wins.png)
+
+**1. Embiid's value depends on whether he plays.** In 2023-24 the 76ers were +9.8 per 48 minutes with him on court and -0.3 without him: 7.5 wins added. That is 15.9 wins per 82 games he played, but 7.5 per 82 possible games, because he played 39.
+
+| Season | Played | Wins added per 82 games played | Wins added per 82 possible games |
+|---|---|---|---|
+| 2021-22 | 68 of 82 | 19.1 | 15.8 |
+| 2022-23 | 66 of 82 | 17.6 | 14.2 |
+| 2023-24 | 39 of 82 | 15.9 | 7.5 |
+| 2024-25 | 19 of 82 | 2.3 | 0.5 |
+| 2025-26 | 38 of 82 | 13.4 | 6.2 |
+
+**2. The two measures agree only in part.** For players with 500+ minutes, the correlation between wins added and VORP is 0.55. On/off can credit a player for the teammates beside him; VORP is estimated from box scores, not results.
+
+**3. Heavy minutes do not guarantee impact.** Of each season's 50 players with the biggest share of their team's minutes, between 14 and 20 had teams that did worse with them on the court than off it. The most negative: RJ Barrett in 2022-23 (12.4% of the Knicks' minutes, -15.2 wins added).
+
+**4. Leaning on two players goes with winning, but talent explains it.** When a team's top two players take 5 more percentage points of its minutes, it wins about 11.8 more games per 82 (plus or minus 3.0). With team talent held constant (the roster's total VORP), that drops to 0.7 (plus or minus 1.1): no clear effect. Good teams play their stars more; concentrating minutes is not, on its own, what wins.
+
+![Minutes in the top two players, and winning](outputs/figures/4_concentration_vs_wins.png)
+
+These are patterns, not proof of cause: a player's on/off depends on who he shares the court with and who he faces.
+
 ## Caveats
 
 - **Points are not wins.** Model 1 measures scoring only. Whether missed games cost wins is the next model.
@@ -72,10 +100,11 @@ Every rule, with its reason, is in [docs/DECISIONS.md](docs/DECISIONS.md).
 | [1_possible_games](notebooks/1_possible_games.ipynb) | Possible games for every player, checked against well-known cases |
 | [2_model_1](notebooks/2_model_1.ipynb) | Points per game against points per possible game, every season |
 | [3_all_stats](notebooks/3_all_stats.ipynb) | Points, assists, rebounds, steals, blocks and stocks: top 10 per game against top 10 per possible game, every season |
+| [4_model_2](notebooks/4_model_2.ipynb) | Wins added per game and per possible game, VORP as a check, and who takes the most minutes |
 
 ## Data and reproducing
 
-All data comes from NBA.com: game logs, rosters and team schedules through [nba_api](https://github.com/swar/nba_api), plus NBA.com's player-movement feed for the dates of trades, signings and waivers. Downloads are cached under `data/`, which is not in git.
+All data comes from NBA.com: game logs, rosters and team schedules through [nba_api](https://github.com/swar/nba_api), plus NBA.com's player-movement feed for the dates of trades, signings and waivers, and on/off summaries. VORP comes from Basketball-Reference's advanced-stats pages (one page per season, fetched politely and cached). Downloads are cached under `data/`, which is not in git.
 
 ```bash
 python3.12 -m venv .venv
@@ -87,7 +116,5 @@ Then run the notebooks in order.
 
 ## What's next
 
-- From points to wins: does a high scorer who often misses games cost his team wins?
-- Minute dominance: do stars who play heavy minutes take opportunities from teammates?
 - An "efficient team" tested on a past season.
 - Salaries: value for money.
