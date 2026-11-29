@@ -99,6 +99,27 @@ These are patterns, not proof of cause: a player's on/off depends on who he shar
 
 ![When a heavy-minute player sits](outputs/figures/5_sits_quadrants.png)
 
+## Findings: simulating a season (hindsight exercise)
+
+*29 November 2026. Golden State 2025-26 (37 wins; Curry missed 39 games, Butler 44) against an "efficient twin": same positions, three players per position, each replaced by a league player at the same position within 1 point of box plus/minus (a per-minute rating) who was more available. Golden State's 2025-26 schedule, 10,000 seasons each. This uses what we now know about 2025-26.*
+
+| | Golden State | Efficient twin |
+|---|---|---|
+| Strength when healthy (points per game better than average) | 9.2 | 8.2 |
+| Availability of the rotation | 68% | 96% |
+| Games missed by the 15 players | 359 | 39 |
+
+| Average wins | Golden State | Efficient twin | Twin's advantage |
+|---|---|---|---|
+| Model as written | 44.9 | 55.1 | +10.2 |
+| Adjusted so Golden State averages its actual 37 | 36.8 | 47.2 | +10.4 |
+
+**The twin is slightly weaker on paper and wins about 10 more games.** Golden State's absences cost it about 14 wins; the twin's cost about 2. In the adjusted version Golden State finishes with a winning record in 14% of seasons, the twin in 91%.
+
+**Caveat: the model does not yet reproduce the real season** (it gives Golden State 44.9 wins against an actual 37), so both versions are shown and the fix is the next step. Players are available or not independently each game; real injuries come in runs.
+
+![Golden State 2025-26 against its efficient twin](outputs/figures/6_twin_seasons.png)
+
 ## Caveats
 
 - **Points are not wins.** Model 1 measures scoring only. Whether missed games cost wins is the next model.
@@ -119,6 +140,7 @@ Every rule, with its reason, is in [docs/DECISIONS.md](docs/DECISIONS.md).
 | [3_all_stats](notebooks/3_all_stats.ipynb) | Points, assists, rebounds, steals, blocks and stocks: top 10 per game against top 10 per possible game, every season |
 | [4_model_2](notebooks/4_model_2.ipynb) | Wins added per game and per possible game, VORP as a check, and who takes the most minutes |
 | [5_teammates](notebooks/5_teammates.ipynb) | When a heavy-minute player sits: team margin, teammates' scoring, and who takes his minutes |
+| [6_simulation](notebooks/6_simulation.ipynb) | Golden State 2025-26 against its efficient twin, 10,000 simulated seasons each (hindsight exercise) |
 
 ## Data and reproducing
 
@@ -134,5 +156,5 @@ Then run the notebooks in order.
 
 ## What's next
 
-- An "efficient team" tested on a past season.
+- A simulation that reproduces the real season, then more teams; Team 31 once salaries are in.
 - Salaries: value for money.
