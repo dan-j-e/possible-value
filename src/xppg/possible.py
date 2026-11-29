@@ -6,15 +6,18 @@ Possible games for a stint = that team's games dated inside the stint.
 How stint boundaries are set, in order of preference:
 - Start: the latest joining transaction (signing, trade, waiver claim) with that
   team after the previous stint's end (or the season start) and on or before his
-  first game for it; otherwise the season start. Never before his debut (D1).
+  first game for it; otherwise the season start. From 29 Nov 2026 (D1 revised)
+  every roster game counts, including before his debut; passing debut dates
+  restores the old rule (nothing before his debut) for comparison.
 - End: the first leaving transaction (waived, or traded away) after his last
   game for the team; otherwise 10 days after a 10-day contract signing; otherwise
   the season end if he is on the team's end-of-season roster; otherwise the day
   after his last game, and the stint is flagged as undated (D16).
 - A player traded before ever playing for his old team that season (for
   example, injured all season) gets a stint on the old team up to the trade.
-- A player on an end-of-season roster with no games that season, who has
-  already debuted, gets a stint with zero games played (D12).
+- A player on an end-of-season roster with no games that season gets a stint
+  with zero games played (D12), including a drafted rookie who has not yet
+  debuted (D1 revised).
 - Two-way stints are flagged (D17): his latest contract with that team is a
   two-way contract.
 """
@@ -82,7 +85,8 @@ def player_stints(season, games, team_dates, roster_team, moves, debut, season_s
 
     out = []
     for s in stints:
-        s["start"] = max(s["start"], debut)  # D1: nothing counts before his debut
+        if debut is not None:
+            s["start"] = max(s["start"], debut)  # old D1 rule: nothing before his debut
         dates = team_dates.get(s["team_id"], [])
         s["possible"] = sum(s["start"] <= d < s["end"] for d in dates)
         s["played"] = int((games.team_id == s["team_id"]).sum()) if len(games) else 0
@@ -93,8 +97,12 @@ def player_stints(season, games, team_dates, roster_team, moves, debut, season_s
     return out
 
 
-def build_stints(P, T, R, M, debut):
-    """All stints for every player in the pool, every season in P."""
+def build_stints(P, T, R, M, debut=None):
+    """All stints for every player in the pool, every season in P.
+
+    debut: None (D1 revised: every roster game counts) or {player_id: debut date}
+    for the old rule (nothing counts before the debut).
+    """
     rows = []
     for season, games_s in P.groupby("season"):
         T_s = T[T.season == season]
@@ -102,7 +110,8 @@ def build_stints(P, T, R, M, debut):
         team_dates = {t: sorted(d) for t, d in T_s.groupby("team_id").game_date}
         roster = R[R.season == season].drop_duplicates("player_id").set_index("player_id").team_id
         played = set(games_s.player_id)
-        zero = [p for p in roster.index if p not in played and debut.get(p, pd.Timestamp.max) < start]
+        zero = [p for p in roster.index if p not in played
+                and (debut is None or debut.get(p, pd.Timestamp.max) < start)]
         by_player = dict(tuple(games_s.groupby("player_id")))
         empty = games_s.iloc[0:0]
         moves = dict(tuple(M.groupby("player_id")))
@@ -110,7 +119,7 @@ def build_stints(P, T, R, M, debut):
         for pid in list(by_player) + zero:
             g = by_player.get(pid, empty)
             for s in player_stints(season, g, team_dates, roster.get(pid), moves.get(pid, no_moves),
-                                   debut.get(pid, g.game_date.min()), start, end):
+                                   None if debut is None else debut.get(pid, g.game_date.min()), start, end):
                 rows.append(dict(player_id=pid, **s))
     st = pd.DataFrame(rows)
     st = st[st.possible > 0].reset_index(drop=True)  # drop zero-length leftovers
