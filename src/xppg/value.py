@@ -105,6 +105,9 @@ def vorp(season, refresh=False):
         "bref_team": df[team].replace(BREF_TEAMS),
         "games": pd.to_numeric(df.get("games", df.get("g")), errors="coerce"),
         "vorp": pd.to_numeric(df["vorp"], errors="coerce"),
+        "bpm": pd.to_numeric(df.get("bpm"), errors="coerce"),   # box plus/minus: per-100-possession rating
+        "mp": pd.to_numeric(df.get("mp"), errors="coerce"),
+        "pos": df.get("pos"),
     })
     return out.dropna(subset=["vorp"])
 
